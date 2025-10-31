@@ -1,0 +1,13 @@
+[Unit]
+Description=Wake on Lan for this Machine
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/ethtool -s enp33s0 wol g
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+
